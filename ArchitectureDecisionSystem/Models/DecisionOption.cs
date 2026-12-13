@@ -10,7 +10,7 @@ namespace ArchitectureDecisionSystem.Models
         // Hangi ana karara ait?
         public int ArchitectureDecisionId { get; set; }
 
-        public ArchitectureDecision ArchitectureDecision { get; set; } = new ArchitectureDecision();
+        public ArchitectureDecision? ArchitectureDecision { get; set; }
 
         [Required(ErrorMessage = "Karar adı zorunludur.")]
         [StringLength(200)]

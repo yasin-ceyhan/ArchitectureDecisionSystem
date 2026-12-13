@@ -7,18 +7,18 @@ namespace ArchitectureDecisionSystem.Models
 
         // Ana mimari karar
         public int ArchitectureDecisionId { get; set; }
-        public ArchitectureDecision ArchitectureDecision { get; set; } = new ArchitectureDecision();
+        public ArchitectureDecision? ArchitectureDecision { get; set; }
 
         // Önceki karar
         public int PreviousDecisionOptionId { get; set; }
-        public DecisionOption PreviousDecisionOption { get; set; } = new DecisionOption();
+        public DecisionOption? PreviousDecisionOption { get; set; }
 
         // Önceki kararın değişiklik anındaki açıklaması
         public string? PreviousDescription { get; set; }
 
         // Yeni karar
         public int NewDecisionOptionId { get; set; }
-        public DecisionOption NewDecisionOption { get; set; } = new DecisionOption();
+        public DecisionOption? NewDecisionOption { get; set; }
 
         // Yeni kararın değişiklik anındaki açıklaması
         public string? NewDescription { get; set; }
