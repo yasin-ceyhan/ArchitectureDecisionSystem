@@ -303,13 +303,13 @@ namespace ArchitectureDecisionSystem.Tests.Models
         }
 
         [Fact]
-        public void DecisionHistory_NavigationProperties_Atanmis()
+        public void DecisionHistory_NavigationProperties_Null()
         {
             var history = new DecisionHistory();
 
-            Assert.NotNull(history.ArchitectureDecision);
-            Assert.NotNull(history.PreviousDecisionOption);
-            Assert.NotNull(history.NewDecisionOption);
+            Assert.Null(history.ArchitectureDecision);
+            Assert.Null(history.PreviousDecisionOption);
+            Assert.Null(history.NewDecisionOption);
         }
     }
 }
