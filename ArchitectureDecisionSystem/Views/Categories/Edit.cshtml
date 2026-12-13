@@ -1,0 +1,49 @@
+﻿@model ArchitectureDecisionSystem.Models.Category
+
+@{
+    ViewData["Title"] = "Kategori Düzenle";
+}
+
+<div class="page-heading">
+    <div>
+        <h2>Kategori Düzenle</h2>
+        <p>Mevcut kategori bilgilerini güncelleyin.</p>
+    </div>
+    <a href="javascript:history.back()"
+       class="btn btn-outline-secondary">
+        ← Geri Dön
+    </a>
+</div>
+
+<div class="form-card">
+    <form asp-action="Edit" method="post">
+
+        <input type="hidden" asp-for="Id" />
+
+        <div class="form-section">
+            <label asp-for="Name" class="form-label">
+                Kategori Adı
+            </label>
+
+            <input asp-for="Name" class="form-control" />
+
+            <span asp-validation-for="Name"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="form-actions">
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                İptal
+            </a>
+
+            <button type="submit" class="btn btn-primary">
+                Değişiklikleri Kaydet
+            </button>
+        </div>
+
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

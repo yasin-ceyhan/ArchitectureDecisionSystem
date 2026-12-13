@@ -1,0 +1,19 @@
+# Build outputs
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Development settings
+appsettings.Development.json
+
+# Temporary files
+*.log
+dosya_yapisi.txt
+
+# OS
+.DS_Store
+Thumbs.db

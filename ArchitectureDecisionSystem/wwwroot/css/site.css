@@ -1,0 +1,597 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+/* Genel yapý */
+body {
+    margin: 0;
+    background: #f4f6fa;
+    color: #273449;
+    font-family: "Segoe UI", sans-serif;
+}
+
+.app-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sol menü */
+.sidebar {
+    width: 255px;
+    min-width: 255px;
+    background: #17243b;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    padding: 25px 17px 18px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 8px 28px;
+    border-bottom: 1px solid #2b3950;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #4776e6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.brand-name {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: .3px;
+}
+
+.brand small {
+    color: #aab7ca;
+    font-size: 11px;
+}
+
+.menu-heading {
+    color: #8190a8;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    margin: 32px 10px 12px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.menu-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 13px;
+    border-radius: 9px;
+    color: #c5cede;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.menu-link:hover {
+    color: #fff;
+    background: #263650;
+}
+
+.menu-link.active {
+    background: #4776e6;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(71, 118, 230, .2);
+}
+
+.menu-icon {
+    width: 21px;
+    text-align: center;
+    font-size: 19px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 18px 9px 0;
+    border-top: 1px solid #2b3950;
+    color: #aab7ca;
+    font-size: 12px;
+}
+
+.sidebar-bottom-title {
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .7px;
+    margin-bottom: 5px;
+}
+
+/* Ana alan */
+.main-area {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    min-height: 85px;
+    background: #fff;
+    border-bottom: 1px solid #e8ebf1;
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.topbar-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #26354d;
+}
+
+.topbar-subtitle {
+    color: #8994a5;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.content-area {
+    flex: 1;
+    padding: 32px;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 17px 32px;
+    color: #929cac;
+    font-size: 11px;
+    border-top: 1px solid #e8ebf1;
+    background: #fff;
+}
+
+/* Mobil uyumluluk */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 75px;
+        min-width: 75px;
+        padding: 20px 8px;
+    }
+
+    .brand {
+        justify-content: center;
+        padding: 5px 0 25px;
+    }
+
+    .brand > div:last-child,
+    .menu-heading,
+    .menu-link:not(.active),
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .menu-link {
+        justify-content: center;
+        padding: 13px 5px;
+        font-size: 0;
+    }
+
+    .menu-icon {
+        font-size: 20px;
+    }
+
+    .content-area {
+        padding: 18px;
+    }
+
+    .topbar {
+        padding: 15px;
+    }
+
+    .footer {
+        padding: 15px;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+}
+
+
+/* Sayfa baþlýðý */
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.page-heading h2 {
+    font-size: 25px;
+    font-weight: 700;
+    color: #26354d;
+    margin-bottom: 6px;
+}
+
+.page-heading p {
+    color: #8994a5;
+    font-size: 13px;
+    margin: 0;
+}
+
+.new-decision-btn {
+    background: #4776e6;
+    border-color: #4776e6;
+    padding: 10px 17px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Ýçerik kartý */
+.content-card {
+    background: #fff;
+    border: 1px solid #e9edf3;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(30, 50, 80, .035);
+    overflow: hidden;
+}
+
+.card-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 24px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.card-toolbar h5 {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0 0 5px;
+    color: #26354d;
+}
+
+.card-toolbar small {
+    color: #929cac;
+    font-size: 12px;
+}
+
+.search-form {
+    display: flex;
+    gap: 8px;
+    max-width: 520px;
+}
+
+.search-form input {
+    min-width: 320px;
+    font-size: 13px;
+    border-color: #e1e6ee;
+}
+
+.search-form .btn {
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* Karar tablosu */
+.decision-table thead th {
+    background: #f8f9fc;
+    color: #8490a2;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .6px;
+    padding: 15px 18px;
+    white-space: nowrap;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.decision-table tbody td {
+    padding: 17px 18px;
+    font-size: 12px;
+    border-color: #f0f2f6;
+}
+
+.decision-table tbody tr:hover {
+    background: #fafbfe;
+}
+
+.decision-title {
+    font-weight: 600;
+    color: #293951;
+    min-width: 170px;
+}
+
+.category-badge {
+    display: inline-block;
+    background: #edf2ff;
+    color: #4770c8;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.decision-description {
+    color: #687589;
+    min-width: 200px;
+    max-width: 300px;
+}
+
+.date-cell {
+    color: #8490a2;
+    white-space: nowrap;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+.action-buttons .btn {
+    font-size: 11px;
+    border-radius: 6px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 45px 15px !important;
+    color: #8490a2;
+}
+
+.empty-state a {
+    display: inline-block;
+    margin-top: 10px;
+    color: #4776e6;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .page-heading,
+    .card-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .search-form {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .search-form input {
+        min-width: 0;
+        flex: 1;
+    }
+}
+
+/* Form tasarýmý */
+.form-card {
+    background: #fff;
+    border: 1px solid #e9edf3;
+    border-radius: 12px;
+    padding: 25px 28px;
+    width: 100%;
+    box-shadow: 0 3px 12px rgba(30, 50, 80, .035);
+}
+
+.form-card-header {
+    border-bottom: 1px solid #edf0f4;
+    padding-bottom: 18px;
+    margin-bottom: 23px;
+}
+
+.form-card-header h5 {
+    color: #26354d;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.form-card-header p {
+    color: #8994a5;
+    font-size: 12px;
+    margin: 0;
+}
+
+.form-section {
+    margin-bottom: 21px;
+}
+
+.form-section .form-label {
+    color: #34435a;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-section .form-control {
+    border-color: #e1e6ee;
+    border-radius: 7px;
+    padding: 11px 13px;
+    font-size: 13px;
+}
+
+.form-section .form-control:focus {
+    border-color: #4776e6;
+    box-shadow: 0 0 0 3px rgba(71, 118, 230, .10);
+}
+
+.form-section textarea {
+    resize: vertical;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    border-top: 1px solid #edf0f4;
+    padding: 18px 28px;
+    margin-top: 25px;
+}
+
+.form-actions .btn {
+    font-size: 13px;
+    border-radius: 7px;
+    padding: 9px 16px;
+}
+
+@media (max-width: 576px) {
+    .form-card {
+        padding: 18px;
+    }
+}
+html, body {
+    height: 100%;
+    overflow: hidden;
+}
+
+.app-wrapper {
+    height: 100vh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.sidebar {
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.main-area {
+    height: 100vh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.topbar {
+    flex-shrink: 0;
+}
+
+.content-area {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.footer {
+    flex-shrink: 0;
+}
+
+/* Karar detay ekraný */
+.detail-card {
+    background: #fff;
+    border: 1px solid #e9edf3;
+    border-radius: 12px;
+    max-width: 950px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(30, 50, 80, .035);
+}
+
+.detail-header {
+    padding: 25px 28px;
+    background: #fff;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.detail-header h3 {
+    color: #26354d;
+    font-size: 21px;
+    font-weight: 700;
+    margin: 13px 0 8px;
+}
+
+.detail-header small {
+    color: #8994a5;
+    font-size: 12px;
+}
+
+.detail-content {
+    padding: 25px 28px;
+}
+
+.detail-section {
+    margin-bottom: 25px;
+}
+
+.detail-section:last-child {
+    margin-bottom: 0;
+}
+
+.detail-label {
+    color: #8994a5;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .8px;
+    margin-bottom: 10px;
+}
+
+.detail-text {
+    color: #42516a;
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
+.decision-highlight {
+    background: #f5f8ff;
+    border-left: 4px solid #4776e6;
+    border-radius: 6px;
+    padding: 17px 20px;
+}
+
+
+.form-body {
+    padding: 24px 28px;
+}
+
+.form-body .form-label {
+    color: #42516a;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-body .form-control {
+    border-color: #e1e6ed;
+    border-radius: 7px;
+    font-size: 13px;
+    padding: 10px 12px;
+}
+
+.form-body .form-control:focus {
+    border-color: #4776e6;
+    box-shadow: 0 0 0 3px rgba(71, 118, 230, .10);
+}
+
+.form-body textarea {
+    resize: vertical;
+}

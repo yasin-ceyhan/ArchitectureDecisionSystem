@@ -1,0 +1,250 @@
+﻿@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ADR Manager</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+          rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="~/file-earmark-check.svg" />
+
+    <style>
+        .notification-progress {
+            height: 4px;
+            background: rgba(0, 0, 0, 0.12);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .notification-progress-fill {
+            height: 100%;
+            width: 100%;
+            background: currentColor;
+            transition: width 0.05s linear;
+        }
+
+        .notification-countdown {
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0.75;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-wrapper">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">A</div>
+                <div>
+                    <div class="brand-name">ADR Manager</div>
+                    <small>Mimari Karar Yönetimi</small>
+                </div>
+            </div>
+
+            <div class="menu-heading">ÇALIŞMA ALANI</div>
+
+            <nav class="sidebar-nav">
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="menu-link @(currentController == "Home" && currentAction == "Index" ? "active" : "")">
+                    <i class="menu-icon tf-icons bx bx-home"></i>
+                    Ana Sayfa
+                </a>
+
+                <a asp-controller="ArchitectureDecisions"
+                   asp-action="Create"
+                   class="menu-link @(currentController == "ArchitectureDecisions" && currentAction == "Create" ? "active" : "")">
+                    <i class="menu-icon tf-icons bx bx-plus-circle"></i>
+                    Yeni Karar Oluştur
+                </a>
+
+                <a asp-controller="ArchitectureDecisions"
+                   asp-action="Index"
+                   class="menu-link @(currentController == "ArchitectureDecisions" && currentAction == "Index" ? "active" : "")">
+                    <i class="menu-icon tf-icons bx bx-list-ul"></i>
+                    Karar Kayıtları
+                </a>
+
+                <a asp-controller="Categories"
+                   asp-action="Index"
+                   class="menu-link @(currentController == "Categories" && currentAction == "Index" ? "active" : "")">
+                    <i class="menu-icon tf-icons bx bx-category"></i>
+                    Kategoriler
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-bottom-title">YAZILIM MÜHENDİSLİĞİ</div>
+                <small>Proje Yönetim Sistemi</small>
+            </div>
+        </aside>
+
+        <div class="main-area">
+
+            <header class="topbar">
+                <div>
+                    <div class="topbar-title">Yazılım Mimari Karar Kayıt Sistemi</div>
+                    <div class="topbar-subtitle">Mimari kararlarınızı tek merkezden yönetin.</div>
+                </div>
+            </header>
+
+            <main class="content-area">
+
+                <div class="notification-area">
+
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <div class="d-flex align-items-center justify-content-between gap-3">
+                                <div>
+                                    <i class="bx bx-check-circle me-2"></i>
+                                    @TempData["Success"]
+                                </div>
+                                <span class="notification-countdown">5 sn</span>
+                                <button type="button" class="btn-close"
+                                        data-bs-dismiss="alert" aria-label="Kapat"></button>
+                            </div>
+                            <div class="notification-progress">
+                                <div class="notification-progress-fill"></div>
+                            </div>
+                        </div>
+                    }
+
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <div class="d-flex align-items-center justify-content-between gap-3">
+                                <div>
+                                    <i class="bx bx-error-circle me-2"></i>
+                                    @TempData["Error"]
+                                </div>
+                                <span class="notification-countdown">5 sn</span>
+                                <button type="button" class="btn-close"
+                                        data-bs-dismiss="alert" aria-label="Kapat"></button>
+                            </div>
+                            <div class="notification-progress">
+                                <div class="notification-progress-fill"></div>
+                            </div>
+                        </div>
+                    }
+
+                    @if (TempData["Warning"] != null)
+                    {
+                        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                            <div class="d-flex align-items-center justify-content-between gap-3">
+                                <div>
+                                    <i class="bx bx-error me-2"></i>
+                                    @TempData["Warning"]
+                                </div>
+                                <span class="notification-countdown">5 sn</span>
+                                <button type="button" class="btn-close"
+                                        data-bs-dismiss="alert" aria-label="Kapat"></button>
+                            </div>
+                            <div class="notification-progress">
+                                <div class="notification-progress-fill"></div>
+                            </div>
+                        </div>
+                    }
+
+                    @if (TempData["Info"] != null)
+                    {
+                        <div class="alert alert-info alert-dismissible fade show" role="alert">
+                            <div class="d-flex align-items-center justify-content-between gap-3">
+                                <div>
+                                    <i class="bx bx-info-circle me-2"></i>
+                                    @TempData["Info"]
+                                </div>
+                                <span class="notification-countdown">5 sn</span>
+                                <button type="button" class="btn-close"
+                                        data-bs-dismiss="alert" aria-label="Kapat"></button>
+                            </div>
+                            <div class="notification-progress">
+                                <div class="notification-progress-fill"></div>
+                            </div>
+                        </div>
+                    }
+
+                </div>
+
+                @RenderBody()
+            </main>
+
+            <footer class="footer">
+                <span>© 2026 ADR Manager</span>
+                <span>Yazılım Mühendisliği Projesi</span>
+            </footer>
+
+        </div>
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const alerts = document.querySelectorAll(
+                ".notification-area .alert"
+            );
+
+            alerts.forEach(function (alert) {
+
+                const duration = 5000;
+                const startTime = Date.now();
+
+                const countdown = alert.querySelector(
+                    ".notification-countdown"
+                );
+
+                const progressBar = alert.querySelector(
+                    ".notification-progress-fill"
+                );
+
+                const interval = setInterval(function () {
+
+                    const elapsed = Date.now() - startTime;
+                    const remaining = Math.max(0, duration - elapsed);
+
+                    const seconds = Math.ceil(remaining / 1000);
+
+                    countdown.textContent = seconds + " sn";
+
+                    const percentage = (remaining / duration) * 100;
+
+                    progressBar.style.width = percentage + "%";
+
+                    if (remaining <= 0) {
+                        clearInterval(interval);
+
+                        const bsAlert =
+                            bootstrap.Alert.getOrCreateInstance(alert);
+
+                        bsAlert.close();
+                    }
+
+                }, 50);
+
+                alert.addEventListener("closed.bs.alert", function () {
+                    clearInterval(interval);
+                });
+
+            });
+
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

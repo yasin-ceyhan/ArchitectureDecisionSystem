@@ -1,0 +1,355 @@
+﻿@model ArchitectureDecisionSystem.Models.ArchitectureDecision
+
+@{
+    ViewData["Title"] = "Karar Değişikliği";
+
+    var alternatives = ViewBag.Alternatives
+        as List<ArchitectureDecisionSystem.Models.DecisionOption>
+        ?? new List<ArchitectureDecisionSystem.Models.DecisionOption>();
+
+    var hasAlternatives = alternatives.Any();
+}
+
+<div class="page-heading">
+    <div>
+        <h2>Karar Değişikliği</h2>
+        <p>@Model.Title için yeni bir mimari karar belirleyin.</p>
+    </div>
+
+    <a asp-action="Details"
+       asp-route-id="@Model.Id"
+       class="btn btn-outline-secondary">
+        ← Geri Dön
+    </a>
+</div>
+
+<div class="form-card">
+    <div class="form-card-header">
+        <h5>Karar Değişikliği İşlemi</h5>
+        <p>Mevcut kararın yerine geçecek yeni kararı belirleyin.</p>
+    </div>
+
+    <form asp-action="ChangeDecision" method="post">
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" name="id" value="@Model.Id" />
+
+        <div class="form-body">
+
+            <!-- Mevcut karar -->
+            <div class="mb-4">
+                <label class="form-label fw-semibold">
+                    Mevcut Alınan Karar
+                </label>
+
+                <div class="border rounded-3 p-3 bg-light">
+                    <div class="fw-semibold mb-2">
+                        @Model.SelectedDecision?.Name
+                    </div>
+
+                    <div class="text-muted small">
+                        @(Model.SelectedDecision?.CurrentDescription
+                                                ?? "Açıklama bulunmuyor.")
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-4" />
+
+            <!-- Yeni karar seçimi -->
+            <div class="mb-4">
+                <h5 class="mb-1">Yeni Karar</h5>
+                <p class="text-muted small mb-3">
+                    Yeni kararınızı nasıl belirlemek istersiniz?
+                </p>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="existingDecision"
+                               class="border rounded-3 p-3 w-100 h-100"
+                               style="cursor:pointer;">
+
+                            <div class="d-flex align-items-start gap-2">
+                                <input class="decision-type-radio"
+                                       type="radio"
+                                       name="decisionType"
+                                       id="existingDecision"
+                                       value="existing"
+                                       checked="@hasAlternatives"
+                                       onchange="toggleDecisionType()" />
+
+                                <div>
+                                    <div class="fw-semibold">
+                                        Mevcut Alternatiflerden Seç
+                                    </div>
+                                    <small class="text-muted">
+                                        Daha önce değerlendirilmiş bir alternatifi
+                                        yeni karar olarak belirleyin.
+                                    </small>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="newDecision"
+                               class="border rounded-3 p-3 w-100 h-100"
+                               style="cursor:pointer;">
+
+                            <div class="d-flex align-items-start gap-2">
+                                <input class="decision-type-radio"
+                                       type="radio"
+                                       name="decisionType"
+                                       id="newDecision"
+                                       value="new"
+                                       checked="@(!hasAlternatives)"
+                                       onchange="toggleDecisionType()" />
+
+                                <div>
+                                    <div class="fw-semibold">
+                                        Yeni Karar Oluştur
+                                    </div>
+                                    <small class="text-muted">
+                                        Daha önce değerlendirilmemiş yeni
+                                        bir karar tanımlayın.
+                                    </small>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alternatif seçimi -->
+            <div id="existingDecisionSection"
+                 class="mb-4 @(hasAlternatives ? "" : "d-none")">
+
+                <label class="form-label fw-semibold">
+                    Değerlendirilmiş Alternatifler
+                </label>
+
+                <div class="border rounded-3 p-3">
+                    @if (hasAlternatives)
+                    {
+                        @foreach (var option in alternatives)
+                        {
+                            <label class="alternative-option d-flex align-items-start gap-3 border-bottom py-3"
+                                   style="cursor:pointer;">
+
+                                <input class="alternative-radio"
+                                       type="radio"
+                                       name="selectedDecisionId"
+                                       value="@option.Id" />
+
+                                <span>
+                                    <span class="d-block fw-semibold">
+                                        @option.Name
+                                    </span>
+
+                                    @if (!string.IsNullOrWhiteSpace(option.CurrentDescription))
+                                    {
+                                        <small class="text-muted">
+                                            @option.CurrentDescription
+                                        </small>
+                                    }
+                                </span>
+                            </label>
+                        }
+                    }
+                    else
+                    {
+                        <p class="text-muted mb-0">
+                            Değerlendirilmiş alternatif bulunmuyor.
+                        </p>
+                    }
+                </div>
+            </div>
+
+            <!-- Yeni karar adı -->
+            <div id="newDecisionSection"
+                 class="mb-4 @(!hasAlternatives ? "" : "d-none")">
+
+                <label for="newDecisionName" class="form-label fw-semibold">
+                    Yeni Karar Adı
+                </label>
+
+                <input type="text"
+                       name="newDecisionName"
+                       id="newDecisionName"
+                       class="form-control"
+                       placeholder="Yeni kararın adını giriniz." />
+            </div>
+
+            <hr class="my-4" />
+
+            <!-- Açıklamalar -->
+            <h5 class="mb-1">Karar Açıklamaları</h5>
+            <p class="text-muted small mb-3">
+                Açıklama alanları isteğe bağlıdır.
+            </p>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="border rounded-3 p-3 h-100">
+                        <label for="previousDecisionDescription"
+                               class="form-label fw-semibold">
+                            Önceki Karar
+                        </label>
+
+                        <p class="text-muted small">
+                            Eski karar neden artık tercih edilmiyor?
+                        </p>
+
+                        <textarea name="previousDecisionDescription"
+                                  id="previousDecisionDescription"
+                                  class="form-control"
+                                  rows="5"
+                                  placeholder="Eski kararın artık neden tercih edilmediğini açıklayınız."></textarea>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="border rounded-3 p-3 h-100">
+                        <label for="newDecisionDescription"
+                               class="form-label fw-semibold">
+                            Yeni Karar
+                        </label>
+
+                        <p class="text-muted small">
+                            Yeni karar neden tercih ediliyor?
+                        </p>
+
+                        <textarea name="newDecisionDescription"
+                                  id="newDecisionDescription"
+                                  class="form-control"
+                                  rows="5"
+                                  placeholder="Yeni kararın açıklamasını ve tercih edilme nedenini yazınız."></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a asp-action="Details"
+               asp-route-id="@Model.Id"
+               class="btn btn-outline-secondary">
+                İptal
+            </a>
+
+            <button type="submit"
+                    class="btn btn-primary px-4">
+                Karar Değişikliğini Kaydet
+            </button>
+        </div>
+    </form>
+</div>
+
+<style>
+    .decision-type-radio,
+    .alternative-radio {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 10px !important;
+        height: 10px !important;
+        min-width: 20px;
+        min-height: 20px;
+        flex: 0 0 20px;
+        border: 2px solid #cbd5e1;
+        border-radius: 50%;
+        margin: 4px 0 0 0 !important;
+        padding: 0;
+        background-color: #fff;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+    }
+
+        .decision-type-radio:hover,
+        .alternative-radio:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.10);
+        }
+
+        .decision-type-radio:checked,
+        .alternative-radio:checked {
+            border-color: #2563eb;
+            background-color: #fff;
+        }
+
+            .decision-type-radio:checked::after,
+            .alternative-radio:checked::after {
+                content: "";
+                width: 10px;
+                height: 10px;
+                border-radius: 50%;
+                background-color: #2563eb;
+                display: block;
+            }
+
+        .decision-type-radio:focus-visible,
+        .alternative-radio:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18);
+        }
+
+    .alternative-option {
+        transition: background-color 0.2s ease;
+        border-radius: 6px;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+        .alternative-option:hover {
+            background-color: #f8fafc;
+        }
+
+        .alternative-option:last-child {
+            border-bottom: none !important;
+        }
+</style>
+
+@section Scripts {
+    <script>
+        function toggleDecisionType() {
+            const selectedType = document.querySelector(
+                'input[name="decisionType"]:checked'
+            ).value;
+
+            const existingSection = document.getElementById(
+                "existingDecisionSection"
+            );
+
+            const newSection = document.getElementById(
+                "newDecisionSection"
+            );
+
+            const newName = document.getElementById(
+                "newDecisionName"
+            );
+
+            const existingRadios = document.querySelectorAll(
+                'input[name="selectedDecisionId"]'
+            );
+
+            existingSection.classList.toggle(
+                "d-none",
+                selectedType !== "existing"
+            );
+
+            newSection.classList.toggle(
+                "d-none",
+                selectedType !== "new"
+            );
+
+            newName.required = selectedType === "new";
+
+            existingRadios.forEach(function (radio) {
+                radio.required = selectedType === "existing";
+            });
+        }
+
+        toggleDecisionType();
+    </script>
+}

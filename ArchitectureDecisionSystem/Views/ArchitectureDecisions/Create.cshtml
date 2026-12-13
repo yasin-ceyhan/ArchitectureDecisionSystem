@@ -1,0 +1,272 @@
+﻿@model ArchitectureDecisionSystem.Models.ArchitectureDecision
+
+@{
+    ViewData["Title"] = "Yeni Karar Oluştur";
+
+    var options = Model?.Options?.ToList()
+        ?? new List<ArchitectureDecisionSystem.Models.DecisionOption>();
+}
+
+<div class="page-heading">
+    <div>
+        <h2>Yeni Mimari Karar</h2>
+        <p>Projeniz için yeni bir mimari karar kaydı oluşturun.</p>
+    </div>
+
+    <a asp-action="Index" class="btn btn-outline-secondary">
+        ← Geri Dön
+    </a>
+</div>
+
+<div class="form-card">
+    <div class="form-card-header">
+        <h5>Karar Bilgileri</h5>
+        <p>Alınan mimari karara ilişkin temel bilgileri girin.</p>
+    </div>
+
+    <form asp-action="Create" method="post" id="createDecisionForm">
+        @Html.AntiForgeryToken()
+
+        <div class="form-body">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3"></div>
+
+            <h5 class="mb-3">Karar Bilgileri</h5>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="Title" class="form-label">
+                        Karar Başlığı
+                    </label>
+
+                    <input asp-for="Title"
+                           class="form-control"
+                           placeholder="Örn. Veritabanı Teknolojisi Seçimi" />
+
+                    <span asp-validation-for="Title"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="CategoryId" class="form-label">
+                        Kategori
+                    </label>
+
+                    <select asp-for="CategoryId" class="form-select">
+                        <option value="0">Kategori seçiniz</option>
+
+                        @foreach (var category in ViewBag.Categories)
+                        {
+                            <option value="@category.Id">@category.Name</option>
+                        }
+                    </select>
+
+                    <span asp-validation-for="CategoryId"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="ProblemAndNeed" class="form-label">
+                        Problem ve İhtiyaç
+                    </label>
+
+                    <textarea asp-for="ProblemAndNeed"
+                              class="form-control"
+                              rows="3"
+                              placeholder="Bu kararı almamızı gerektiren problem veya ihtiyaç nedir?"></textarea>
+
+                    <span asp-validation-for="ProblemAndNeed"
+                          class="text-danger"></span>
+                </div>
+            </div>
+
+            <hr class="my-4" />
+
+            <h5 class="mb-3">Alınan Karar</h5>
+
+            <div class="row g-3">
+                <div class="col-12">
+                    <label asp-for="SelectedDecision.Name"
+                           class="form-label">
+                        Karar
+                    </label>
+
+                    <input asp-for="SelectedDecision.Name"
+                           class="form-control"
+                           placeholder="Örn. MySQL kullanılacaktır." />
+
+                    <span asp-validation-for="SelectedDecision.Name"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="SelectedDecision.CurrentDescription"
+                           class="form-label">
+                        Karar Açıklaması ve Gerekçesi
+                    </label>
+
+                    <textarea asp-for="SelectedDecision.CurrentDescription"
+                              class="form-control"
+                              rows="3"
+                              placeholder="Bu karar neden tercih edildi?"></textarea>
+
+                    <span asp-validation-for="SelectedDecision.CurrentDescription"
+                          class="text-danger"></span>
+                </div>
+            </div>
+
+            <hr class="my-4" />
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h5 class="mb-1">Değerlendirilen Alternatifler</h5>
+                    <small class="text-muted">
+                        Alternatif eklemek isteğe bağlıdır.
+                    </small>
+                </div>
+
+                <button type="button"
+                        class="btn btn-outline-primary btn-sm"
+                        onclick="addOption()">
+                    + Alternatif Ekle
+                </button>
+            </div>
+
+            <div id="options-container">
+
+                @for (int i = 0; i < options.Count; i++)
+                {
+                    <div class="option-item border rounded p-3 mb-3">
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Alternatif Karar Adı
+                            </label>
+
+                            <input name="Options[@i].Name"
+                                   value="@options[i].Name"
+                                   class="form-control"
+                                   placeholder="Alternatif karar adı" />
+
+                            @Html.ValidationMessage(
+                            $"Options[{i}].Name",
+                                                null,
+                                                new { @class = "text-danger" })
+                    </div>
+
+                    <div>
+                        <label class="form-label">
+                            Neden Tercih Edilmedi?
+                        </label>
+
+                        <textarea name="Options[@i].CurrentDescription"
+                                  class="form-control"
+                                  rows="2"
+                                  placeholder="Alternatifin tercih edilmeme nedeni">@options[i].CurrentDescription</textarea>
+                    </div>
+
+                    <div class="text-end mt-2">
+                        <button type="button"
+                                class="btn btn-outline-danger btn-sm"
+                                onclick="removeOption(this)">
+                            Alternatifi Sil
+                        </button>
+                    </div>
+
+                </div>
+                                }
+
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+            <a asp-action="Index"
+               class="btn btn-outline-secondary">
+                İptal
+            </a>
+
+            <button type="submit"
+                    class="btn btn-primary px-4">
+                Kararı Kaydet
+            </button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        function addOption() {
+            const container = document.getElementById("options-container");
+
+            const item = document.createElement("div");
+            item.className = "option-item border rounded p-3 mb-3";
+
+            item.innerHTML =
+                '<div class="mb-3">' +
+                    '<label class="form-label">Alternatif Karar Adı</label>' +
+                    '<input class="form-control" ' +
+                           'placeholder="Alternatif karar adı" />' +
+                    '<span class="text-danger" ' +
+                          'data-valmsg-replace="true"></span>' +
+                '</div>' +
+
+                '<div>' +
+                    '<label class="form-label">Neden Tercih Edilmedi?</label>' +
+                    '<textarea class="form-control" rows="2" ' +
+                              'placeholder="Alternatifin tercih edilmeme nedeni"></textarea>' +
+                '</div>' +
+
+                '<div class="text-end mt-2">' +
+                    '<button type="button" ' +
+                            'class="btn btn-outline-danger btn-sm" ' +
+                            'onclick="removeOption(this)">' +
+                        'Alternatifi Sil' +
+                    '</button>' +
+                '</div>';
+
+            container.appendChild(item);
+
+            updateOptionIndexes();
+        }
+
+        function removeOption(button) {
+            const item = button.closest(".option-item");
+
+            if (item) {
+                item.remove();
+            }
+
+            updateOptionIndexes();
+        }
+
+        function updateOptionIndexes() {
+            const items = document.querySelectorAll(
+                "#options-container .option-item"
+            );
+
+            items.forEach(function (item, index) {
+                const nameInput = item.querySelector("input");
+                const descriptionInput = item.querySelector("textarea");
+                const validationMessage = item.querySelector("[data-valmsg-replace]");
+
+                nameInput.name = "Options[" + index + "].Name";
+
+                descriptionInput.name =
+                    "Options[" + index + "].CurrentDescription";
+
+                if (validationMessage) {
+                    validationMessage.setAttribute(
+                        "data-valmsg-for",
+                        "Options[" + index + "].Name"
+                    );
+                }
+            });
+        }
+
+        updateOptionIndexes();
+    </script>
+}

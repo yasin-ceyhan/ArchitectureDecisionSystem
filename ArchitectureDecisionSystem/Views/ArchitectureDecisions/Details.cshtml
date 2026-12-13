@@ -1,0 +1,539 @@
+﻿@model ArchitectureDecisionSystem.Models.ArchitectureDecision
+
+@{
+    ViewData["Title"] = "Karar Detayı";
+
+    var allOptions = Model.Options?
+        .OrderBy(o => o.Id)
+        .ToList()
+        ?? new List<ArchitectureDecisionSystem.Models.DecisionOption>();
+
+    // İlk oluşturulan karar veritabanındaki en eski seçenek kaydıdır.
+    var firstDecision = allOptions.FirstOrDefault();
+
+    var alternatives = allOptions
+        .Where(o => o.Id != Model.SelectedDecisionId)
+        .ToList();
+
+    var histories = Model.DecisionHistories?
+        .OrderByDescending(h => h.ChangedAt)
+        .ThenByDescending(h => h.Id)
+        .ToList()
+        ?? new List<ArchitectureDecisionSystem.Models.DecisionHistory>();
+}
+
+<style>
+    .details-page {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+    }
+
+    .details-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-bottom: 22px;
+    }
+
+        .details-top h2 {
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+    .details-card {
+        background: #fff;
+        border: 1px solid #e9ecef;
+        border-radius: 13px;
+        padding: 22px;
+        margin-bottom: 17px;
+        box-shadow: 0 2px 9px rgba(0,0,0,.025);
+        min-width: 0;
+    }
+
+    .details-card-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 18px;
+        color: #212529;
+    }
+
+    .section-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 29px;
+        height: 29px;
+        border-radius: 8px;
+        background: #eef2ff;
+        color: #4355b9;
+        font-size: 12px;
+        font-weight: 700;
+        flex-shrink: 0;
+    }
+
+    .info-label {
+        color: #6c757d;
+        font-size: 12px;
+        font-weight: 650;
+        margin-bottom: 6px;
+    }
+
+    .info-value {
+        color: #343a40;
+        line-height: 1.65;
+        overflow-wrap: anywhere;
+    }
+
+    .main-sections {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 17px;
+        align-items: stretch;
+        margin-bottom: 17px;
+    }
+
+        .main-sections > .details-card {
+            height: 100%;
+        }
+
+    .decision-main {
+        background: #f3faf5;
+        border: 1px solid #d5eadb;
+        border-radius: 10px;
+        padding: 19px;
+    }
+
+        .decision-main h4 {
+            font-weight: 700;
+            margin: 10px 0;
+            overflow-wrap: anywhere;
+        }
+
+    .decision-badge {
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 20px;
+        background: #d9f1e1;
+        color: #19713a;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .decision-description-box {
+        padding: 13px;
+        border-radius: 8px;
+        background: rgba(255,255,255,.75);
+        margin-top: 12px;
+    }
+
+    .alternatives-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .alternative-item {
+        border: 1px solid #e9ecef;
+        border-radius: 9px;
+        padding: 15px;
+        min-width: 0;
+    }
+
+    .alternative-name {
+        font-weight: 650;
+        margin-bottom: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .history-item {
+        position: relative;
+        padding: 0 0 25px 25px;
+        border-left: 2px solid #e3e7f0;
+        margin-left: 6px;
+    }
+
+        .history-item:last-child {
+            border-left-color: transparent;
+            padding-bottom: 0;
+        }
+
+    .history-dot {
+        position: absolute;
+        left: -7px;
+        top: 2px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #6478d3;
+        border: 2px solid white;
+        box-shadow: 0 0 0 2px #dce2ff;
+    }
+
+    .history-date {
+        color: #6c757d;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+
+    .history-comparison {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .history-decision {
+        padding: 14px;
+        border-radius: 9px;
+        border: 1px solid #e9ecef;
+        background: #fafbfc;
+        min-width: 0;
+    }
+
+        .history-decision.new {
+            background: #f3faf5;
+            border-color: #d5eadb;
+        }
+
+    .history-type {
+        font-size: 11px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #6c757d;
+    }
+
+    .history-decision.new .history-type {
+        color: #198754;
+    }
+
+    .history-name {
+        font-weight: 700;
+        margin-bottom: 8px;
+        overflow-wrap: anywhere;
+    }
+
+    .history-description {
+        font-size: 13px;
+        color: #59616a;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    }
+
+    .empty-state {
+        padding: 20px;
+        border: 1px dashed #d5d9df;
+        border-radius: 9px;
+        text-align: center;
+        color: #6c757d;
+    }
+
+    @@media (max-width: 768px) {
+        .main-sections {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @@media (max-width: 600px) {
+        .details-card {
+            padding: 16px;
+        }
+
+        .alternatives-grid,
+        .history-comparison {
+            grid-template-columns: 1fr;
+        }
+
+        .details-top .btn-group-actions {
+            width: 100%;
+        }
+
+            .details-top .btn-group-actions a {
+                flex: 1;
+            }
+    }
+</style>
+
+<div class="details-page">
+
+    <!-- BAŞLIK -->
+    <div class="details-top">
+        <div>
+            <div class="text-muted small mb-2">
+                Mimari Kararlar / Karar Detayı
+            </div>
+
+            <h2>Karar Detayı</h2>
+
+            <p class="text-muted mb-0">
+                Mimari kararın içeriği ve değerlendirme geçmişi.
+            </p>
+        </div>
+
+        <div class="d-flex gap-2 flex-wrap btn-group-actions">
+            <a asp-controller="ArchitectureDecisions"
+               asp-action="ExportPdf"
+               asp-route-id="@Model.Id"
+               class="btn btn-danger">
+                <i class="bi bi-file-earmark-pdf"></i>
+                PDF Oluştur
+            </a>
+
+            <a asp-action="Edit"
+               asp-route-id="@Model.Id"
+               class="btn btn-primary">
+                Düzenle
+            </a>
+
+            <a asp-action="ChangeDecision"
+               asp-route-id="@Model.Id"
+               class="btn btn-outline-primary">
+                Kararı Değiştir
+            </a>
+
+            <a asp-action="Index"
+               class="btn btn-outline-secondary">
+                Geri Dön
+            </a>
+        </div>
+    </div>
+
+    <!-- KARAR KİMLİĞİ -->
+    <div class="details-card">
+        <span class="badge bg-light text-dark border mb-2">
+            @(Model.Category?.Name ?? "Kategorisiz")
+        </span>
+
+        <h3 class="fw-bold mb-2">@Model.Title</h3>
+
+        <div class="text-muted small">
+            Karar No: #@Model.Id
+            <span class="mx-2">|</span>
+            Oluşturulma: @Model.CreatedAt.ToString("dd.MM.yyyy HH:mm")
+            <span class="mx-2">|</span>
+            Son Güncelleme: @Model.UpdatedAt.ToString("dd.MM.yyyy HH:mm")
+        </div>
+    </div>
+
+    <!-- 01 VE 02 -->
+    <div class="main-sections">
+
+        <!-- 01 KARAR BİLGİLERİ -->
+        <div class="details-card">
+            <div class="details-card-title">
+                <span class="section-number">01</span>
+                Karar Bilgileri
+            </div>
+
+            <div class="mb-3">
+                <div class="info-label">Karar Başlığı</div>
+                <div class="info-value fw-semibold">@Model.Title</div>
+            </div>
+
+            <div class="mb-3">
+                <div class="info-label">Kategori</div>
+                <div class="info-value">
+                    @(Model.Category?.Name ?? "Kategorisiz")
+                </div>
+            </div>
+
+            <div>
+                <div class="info-label">Problem ve İhtiyaç</div>
+                <div class="info-value">
+                    @(string.IsNullOrWhiteSpace(Model.ProblemAndNeed)
+                                        ? "Bilgi girilmemiş."
+                                        : Model.ProblemAndNeed)
+                </div>
+            </div>
+        </div>
+
+        <!-- 02 ALINAN KARAR -->
+        <div class="details-card">
+            <div class="details-card-title">
+                <span class="section-number">02</span>
+                Alınan Karar
+            </div>
+
+            @if (Model.SelectedDecision != null)
+            {
+                <div class="decision-main">
+                    <span class="decision-badge">Güncel Tercih</span>
+
+                    <h4>@Model.SelectedDecision.Name</h4>
+
+                    <div class="decision-description-box">
+                        <div class="info-label">
+                            Güncel Karar Açıklaması
+                        </div>
+
+                        <div class="info-value">
+                            @(string.IsNullOrWhiteSpace(Model.SelectedDecision.CurrentDescription)
+                                                    ? "Güncel karar açıklaması girilmemiş."
+                                                    : Model.SelectedDecision.CurrentDescription)
+                    </div>
+                </div>
+            </div>
+                        }
+            else
+            {
+                <div class="empty-state">
+                    Henüz alınan bir karar belirlenmemiştir.
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- 03 ALTERNATİFLER -->
+    <div class="details-card">
+        <div class="details-card-title">
+            <span class="section-number">03</span>
+            Değerlendirilen Alternatifler
+
+            <span class="badge bg-light text-dark border ms-auto">
+                @alternatives.Count Alternatif
+            </span>
+        </div>
+
+        @if (alternatives.Any())
+        {
+            <div class="alternatives-grid">
+                @foreach (var option in alternatives)
+                {
+                    <div class="alternative-item">
+                        <div class="alternative-name">
+                            @option.Name
+                        </div>
+
+                        <div>
+                            <div class="info-label">Güncel Açıklama</div>
+
+                            <div class="info-value text-muted">
+                                @(string.IsNullOrWhiteSpace(option.CurrentDescription)
+                                                        ? "Güncel açıklama girilmemiş."
+                                                        : option.CurrentDescription)
+                    </div>
+                </div>
+            </div>
+                        }
+            </div>
+        }
+        else
+        {
+            <div class="empty-state">
+                Henüz değerlendirilmiş alternatif bulunmuyor.
+            </div>
+        }
+    </div>
+
+    <!-- 04 DEĞİŞİKLİK GEÇMİŞİ -->
+    <div class="details-card">
+        <div class="details-card-title">
+            <span class="section-number">04</span>
+            Karar Değişiklik Geçmişi
+
+            <span class="badge bg-light text-dark border ms-auto">
+                @histories.Count kayıt
+            </span>
+        </div>
+
+        @if (histories.Any())
+        {
+            @foreach (var history in histories)
+            {
+                <div class="history-item">
+                    <span class="history-dot"></span>
+
+                    <div class="history-date">
+                        @history.ChangedAt.ToString("dd MMMM yyyy - HH:mm")
+                    </div>
+
+                    <div class="history-comparison">
+
+                        <div class="history-decision">
+                            <div class="history-type">ÖNCEKİ KARAR</div>
+
+                            <div class="history-name">
+                                @(history.PreviousDecisionOption?.Name
+                                                        ?? "Karar bilgisi bulunmuyor.")
+                                                                                   </div>
+
+                            <div class="info-label">
+                                Önceki Karar Açıklaması
+                            </div>
+
+                            <div class="history-description">
+                                @(string.IsNullOrWhiteSpace(history.PreviousDescription)
+                                                        ? "Açıklama bulunmuyor."
+                                                        : history.PreviousDescription)
+                                                                                  </div>
+                                                                              </div>
+
+                        <div class="history-decision new">
+                            <div class="history-type">YENİ KARAR</div>
+
+                            <div class="history-name">
+                                @(history.NewDecisionOption?.Name
+                                                        ?? "Yeni karar bilgisi bulunmuyor.")
+                                                                                        </div>
+
+                            <div class="info-label">
+                                Yeni Karar Açıklaması
+                            </div>
+
+                            <div class="history-description">
+                                @(string.IsNullOrWhiteSpace(history.NewDescription)
+                                                        ? "Açıklama bulunmuyor."
+                                                        : history.NewDescription)
+                    </div>
+                </div>
+
+                    </div>
+                </div>
+                }
+        }
+
+        <!-- İLK OLUŞTURULAN KARAR HER ZAMAN EN ALTTA -->
+        @if (firstDecision != null)
+        {
+            <div class="history-item">
+                <span class="history-dot"></span>
+
+                <div class="history-date">
+                    @Model.CreatedAt.ToString("dd MMMM yyyy - HH:mm")
+                </div>
+
+                <div class="history-decision">
+                    <div class="history-type">
+                        İLK OLUŞTURULAN KARAR
+                    </div>
+
+                    <div class="history-name">
+                        @firstDecision.Name
+                    </div>
+
+                    <div class="info-label">
+                        İlk Karar Açıklaması
+                    </div>
+
+                    <div class="history-description">
+                        @(string.IsNullOrWhiteSpace(firstDecision.InitialDescription)
+                                            ? "İlk karar açıklaması bulunmuyor."
+                                            : firstDecision.InitialDescription)
+                </div>
+            </div>
+        </div>
+                }
+        else
+        {
+            <div class="empty-state">
+                İlk karar bilgisi bulunamadı.
+            </div>
+        }
+    </div>
+
+</div>
